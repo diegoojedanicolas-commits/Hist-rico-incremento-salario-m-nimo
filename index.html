@@ -10,7 +10,7 @@
       font-family: 'Georgia', 'Times New Roman', serif;
     }
     .font-ui {
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-family: 'Helvetica Neue', Helvetica, 'Inter', Arial, sans-serif;
     }
     .bar-rect {
       transition: fill 0.15s ease, opacity 0.15s ease;
@@ -19,168 +19,191 @@
     .bar-rect:hover {
       opacity: 0.85;
     }
+    /* Ocultar scrollbar horizontal en pestañas si hubiera desborde mínimo en pantallas muy estrechas */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
   </style>
 </head>
-<body class="bg-white text-[#111111] font-ui antialiased selection:bg-[#d0021b] selection:text-white">
+<body class="bg-[#ffffff] text-[#111111] font-ui antialiased selection:bg-[#d0021b] selection:text-white">
 
-  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+  <main class="max-w-3xl mx-auto px-4 sm:px-8 py-6 sm:py-10">
 
-    <!-- Encabezado editorial limpio -->
-    <header class="border-b-2 border-[#111111] pb-4 mb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-      <h1 class="font-editorial text-2xl sm:text-3xl font-bold tracking-tight text-[#111111]">
+    <!-- 1. Encabezado sobrio -->
+    <header class="pb-5 mb-2 border-b border-[#efefef]">
+      <h1 class="font-editorial text-2xl sm:text-[28px] font-bold tracking-tight text-[#111111] leading-snug">
         Incrementos del salario mínimo (2017–2026)
       </h1>
-      <span class="text-[11px] font-bold uppercase tracking-widest text-[#666666]">
-        Cifras oficiales
-      </span>
+      <p class="text-xs sm:text-[13px] text-[#666666] mt-1">
+        Colombia · Cifras oficiales en pesos y variación porcentual
+      </p>
     </header>
 
-    <!-- Selector rápido de años (2017 - 2026) -->
-    <nav aria-label="Seleccionar año" class="mb-6">
-      <div id="year-buttons" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
-        <!-- Botones generados dinámicamente -->
+    <!-- 2. Selector de años tipo pestañas editoriales minimalistas -->
+    <nav aria-label="Seleccionar año" class="border-b border-[#efefef] mb-8">
+      <div id="year-tabs" class="grid grid-cols-5 sm:grid-cols-10">
+        <!-- Pestañas generadas dinámicamente -->
       </div>
     </nav>
 
-    <!-- Ficha protagonista del año seleccionado -->
-    <section aria-label="Comportamiento del año seleccionado" class="border border-[#e5e5e5] bg-[#fafafa] p-4 sm:p-6 rounded-sm mb-6">
+    <!-- 3. Bloque protagonista del año seleccionado (despejado, sin cajas pesadas) -->
+    <section aria-label="Comportamiento del año seleccionado" class="mb-9">
 
-      <!-- Fila superior: Año, Acuerdo, Decreto y Cifras Nominales -->
-      <div class="grid grid-cols-2 sm:grid-cols-12 gap-4 sm:gap-3 items-start pb-5 border-b border-[#e5e5e5]">
-
-        <!-- Año destacado + Acuerdo + Decreto -->
-        <div class="col-span-2 sm:col-span-4 flex sm:block justify-between items-center">
-          <div>
-            <span class="block text-[10px] font-bold uppercase tracking-wider text-[#666666]">Año seleccionado</span>
-            <span id="detail-year" class="font-editorial text-4xl sm:text-5xl font-bold text-[#d0021b] leading-none mt-1 block">2026</span>
-          </div>
-          <div class="sm:mt-3 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 text-right sm:text-left">
-            <span id="detail-agreement" class="inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-sm bg-[#f3e8e9] text-[#d0021b] border border-[#e6c5c9]">
-              Sin acuerdo (Decreto)
-            </span>
-            <span id="detail-decree" class="text-[11px] font-bold text-[#444444]">
-              Decreto 1469 de 2025
-            </span>
-          </div>
-        </div>
-
-        <!-- Salario mínimo mensual -->
-        <div class="sm:col-span-3 sm:border-l sm:border-[#e5e5e5] sm:pl-4">
-          <span class="block text-[10px] font-bold uppercase tracking-wider text-[#666666]">Salario mensual</span>
-          <span id="detail-value" class="font-editorial text-xl sm:text-2xl font-bold text-[#111111] mt-1 block">$1.750.905</span>
-        </div>
-
-        <!-- Aumento nominal % -->
-        <div class="border-l border-[#e5e5e5] pl-3 sm:col-span-2 sm:pl-4">
-          <span class="block text-[10px] font-bold uppercase tracking-wider text-[#666666]">Aumento nominal</span>
-          <span id="detail-pct" class="font-editorial text-xl sm:text-2xl font-bold text-[#d0021b] mt-1 block">23,00 %</span>
-        </div>
-
-        <!-- Aumento neto $ -->
-        <div class="col-span-2 sm:col-span-3 border-t sm:border-t-0 sm:border-l border-[#e5e5e5] pt-3 sm:pt-0 sm:pl-4 flex sm:block justify-between items-baseline">
-          <span class="block text-[10px] font-bold uppercase tracking-wider text-[#666666]">Aumento neto</span>
-          <span id="detail-net" class="font-editorial text-lg sm:text-xl font-bold text-[#111111] mt-1 block">+$327.405</span>
-        </div>
+      <!-- Fila superior: Año grande + Metadatos discretos en texto plano -->
+      <div class="flex flex-wrap items-baseline justify-between gap-2 pb-5">
+        <span id="detail-year" class="font-editorial text-4xl sm:text-5xl font-bold text-[#d0021b] leading-none">
+          2026
+        </span>
+        <p id="detail-meta" class="text-xs sm:text-[13px] text-[#666666]">
+          Con acuerdo: <strong class="font-semibold text-[#111111]">No</strong> · Decreto 1469 de 2025
+        </p>
       </div>
 
-      <!-- Bloque compacto de Inflación e Incrementos Reales -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 py-4 border-b border-[#e5e5e5]">
-        <div>
-          <span class="block text-[10px] font-bold uppercase tracking-wider text-[#666666]">Inflación año anterior</span>
-          <span id="detail-inf-prev" class="font-editorial text-base sm:text-lg font-bold text-[#111111] mt-0.5 block">5,10 %</span>
-        </div>
-        <div class="border-l border-[#e5e5e5] pl-3">
-          <span class="block text-[10px] font-bold uppercase tracking-wider text-[#666666]">Real vs. inf. anterior</span>
-          <span id="detail-real-prev" class="font-editorial text-base sm:text-lg font-bold text-[#111111] mt-0.5 block">+17,03 %</span>
-        </div>
-        <div class="sm:border-l sm:border-[#e5e5e5] sm:pl-3">
-          <span class="block text-[10px] font-bold uppercase tracking-wider text-[#666666]">Inflación vigencia</span>
-          <span id="detail-inf-curr" class="font-editorial text-base sm:text-lg font-bold text-[#111111] mt-0.5 block">6,62 % (*)</span>
-        </div>
-        <div class="border-l border-[#e5e5e5] pl-3">
-          <span class="block text-[10px] font-bold uppercase tracking-wider text-[#666666]">Real vs. inf. vigencia</span>
-          <span id="detail-real-curr" class="font-editorial text-base sm:text-lg font-bold text-[#111111] mt-0.5 block">+15,36 % (*)</span>
-        </div>
-      </div>
-
-      <!-- Barra comparativa del aumento nominal frente al promedio (9,90 %) y máximo (23,00 %) -->
-      <div class="pt-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-2">
-          <span class="font-bold uppercase tracking-wider text-[10px] text-[#666666]">
-            Aumento nominal frente al periodo (Máx. 23,00 %)
+      <!-- Tres cifras principales en línea con separadores tenues -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-0 py-5 border-y border-[#efefef]">
+        <div class="sm:pr-6">
+          <span class="block text-[11px] uppercase tracking-wider text-[#666666]">
+            Salario mensual
           </span>
-          <span id="detail-vs-avg" class="font-bold text-[#d0021b]">
-            +13,10 pts sobre el promedio (9,90 %)
+          <span id="detail-value" class="font-editorial text-2xl sm:text-[26px] font-bold text-[#111111] mt-1 block">
+            $1.750.905
           </span>
         </div>
 
-        <div class="relative h-3 bg-[#e5e5e5] rounded-sm overflow-visible">
-          <!-- Barra de progreso del año seleccionado -->
-          <div id="compare-bar-fill" class="h-full bg-[#d0021b] rounded-sm transition-all duration-300" style="width: 100%;"></div>
+        <div class="sm:px-6 sm:border-l sm:border-[#efefef]">
+          <span class="block text-[11px] uppercase tracking-wider text-[#666666]">
+            Aumento nominal
+          </span>
+          <span id="detail-pct" class="font-editorial text-2xl sm:text-[26px] font-bold text-[#d0021b] mt-1 block">
+            23,00 %
+          </span>
+        </div>
 
-          <!-- Marcador del promedio (9,904 % / 23,00 % = 43.06%) -->
-          <div class="absolute top-[-4px] bottom-[-4px] w-[2px] bg-[#111111]" style="left: 43.06%;" title="Promedio 2017–2026: 9,90 %">
-            <span class="absolute top-4 -translate-x-1/2 text-[10px] font-bold text-[#666666] whitespace-nowrap">
+        <div class="sm:pl-6 sm:border-l sm:border-[#efefef]">
+          <span class="block text-[11px] uppercase tracking-wider text-[#666666]">
+            Aumento en pesos
+          </span>
+          <span id="detail-net" class="font-editorial text-2xl sm:text-[26px] font-bold text-[#111111] mt-1 block">
+            +$327.405
+          </span>
+          <span id="detail-net-sub" class="block text-[11px] text-[#999999] mt-0.5">
+            respecto a 2025
+          </span>
+        </div>
+      </div>
+
+      <!-- Barra de contexto minimalista de una sola línea -->
+      <div class="pt-5 pb-7 border-b border-[#efefef]">
+        <div class="flex items-center justify-between text-[11px] text-[#666666] mb-2">
+          <span>Aumento nominal frente al máximo histórico (23,00 %)</span>
+          <span id="detail-vs-avg" class="text-[#111111] font-medium">Promedio del periodo: 9,90 %</span>
+        </div>
+
+        <div class="relative h-1.5 bg-[#efefef] rounded-full overflow-visible">
+          <!-- Avance del año seleccionado -->
+          <div id="compare-bar-fill" class="h-full bg-[#d0021b] rounded-full transition-all duration-300" style="width: 100%;"></div>
+
+          <!-- Marcador discreto del promedio (9,904 % / 23,00 % = 43.06%) -->
+          <div class="absolute -top-1 -bottom-1 w-[1.5px] bg-[#111111]" style="left: 43.06%;" title="Promedio 2017–2026: 9,90 %">
+            <span class="absolute top-3 -translate-x-1/2 text-[10px] text-[#666666] whitespace-nowrap">
               Prom. 9,90 %
             </span>
           </div>
         </div>
-        <div class="h-3"></div>
       </div>
-    </section>
 
-    <!-- Gráfica SVG responsiva minimalista -->
-    <section aria-label="Gráfica histórica 2017–2026">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-        <span id="chart-label" class="text-xs font-bold uppercase tracking-wider text-[#666666]">
-          Aumento nominal (%)
-        </span>
+      <!-- 4. Desglose de inflación e incremento real en 2 columnas limpias -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-0 pt-6">
+        <!-- Columna 1: Frente al año anterior -->
+        <div class="sm:pr-8">
+          <h2 class="text-[11px] font-bold uppercase tracking-wider text-[#999999] mb-3">
+            Frente al año anterior
+          </h2>
+          <div class="space-y-2.5">
+            <div class="flex items-baseline justify-between py-1 border-b border-[#f5f5f5]">
+              <span class="text-xs sm:text-[13px] text-[#666666]">Inflación año anterior</span>
+              <span id="detail-inf-prev" class="font-editorial text-base font-bold text-[#111111]">5,10 %</span>
+            </div>
+            <div class="flex items-baseline justify-between py-1">
+              <span class="text-xs sm:text-[13px] text-[#666666]">Incremento real</span>
+              <span id="detail-real-prev" class="font-editorial text-base font-bold text-[#111111]">+17,03 %</span>
+            </div>
+          </div>
+        </div>
 
-        <!-- Alternador de métricas -->
-        <div class="inline-flex flex-wrap border border-[#e5e5e5] rounded-sm p-0.5 bg-[#fafafa]" role="group">
-          <button id="btn-mode-pct" type="button" class="px-2.5 py-1 text-xs font-bold rounded-sm bg-[#111111] text-white transition-colors">
-            Aumento nominal (%)
-          </button>
-          <button id="btn-mode-val" type="button" class="px-2.5 py-1 text-xs font-medium rounded-sm text-[#666666] hover:text-[#111111] transition-colors">
-            Salario mensual ($)
-          </button>
-          <button id="btn-mode-real" type="button" class="px-2.5 py-1 text-xs font-medium rounded-sm text-[#666666] hover:text-[#111111] transition-colors">
-            Real vigencia (%)
-          </button>
+        <!-- Columna 2: Frente al año de vigencia -->
+        <div class="sm:pl-8 sm:border-l sm:border-[#efefef]">
+          <h2 class="text-[11px] font-bold uppercase tracking-wider text-[#999999] mb-3">
+            Frente al año de vigencia
+          </h2>
+          <div class="space-y-2.5">
+            <div class="flex items-baseline justify-between py-1 border-b border-[#f5f5f5]">
+              <span class="text-xs sm:text-[13px] text-[#666666]">Inflación año de vigencia</span>
+              <span id="detail-inf-curr" class="font-editorial text-base font-bold text-[#111111]">6,62 % *</span>
+            </div>
+            <div class="flex items-baseline justify-between py-1">
+              <span class="text-xs sm:text-[13px] text-[#666666]">Incremento real</span>
+              <span id="detail-real-curr" class="font-editorial text-base font-bold text-[#111111]">+15,36 % *</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="relative border border-[#e5e5e5] bg-white p-3 sm:p-4 rounded-sm">
-        <div id="chart-tooltip" class="pointer-events-none hidden absolute z-20 bg-[#111111] text-white text-xs rounded-sm px-2.5 py-1.5 shadow-sm"></div>
-        <div id="main-svg-container" class="w-full overflow-hidden"></div>
+    </section>
+
+    <!-- 5. Gráfico SVG minimalista y aireado -->
+    <section aria-label="Serie histórica 2017–2026" class="pt-6 border-t border-[#efefef]">
+      <!-- Selector superior tipo texto/pestaña discreta -->
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mb-5" role="tablist">
+        <button id="btn-mode-pct" type="button" role="tab" class="pb-1 text-xs sm:text-[13px] font-bold text-[#111111] border-b-2 border-[#d0021b] transition-colors">
+          Aumento nominal (%)
+        </button>
+        <button id="btn-mode-val" type="button" role="tab" class="pb-1 text-xs sm:text-[13px] font-normal text-[#666666] hover:text-[#111111] border-b-2 border-transparent transition-colors">
+          Salario mensual ($)
+        </button>
+        <button id="btn-mode-real" type="button" role="tab" class="pb-1 text-xs sm:text-[13px] font-normal text-[#666666] hover:text-[#111111] border-b-2 border-transparent transition-colors">
+          Incremento real vigencia (%)
+        </button>
       </div>
 
-      <!-- Nota al pie discreta -->
-      <p class="mt-2 text-[11px] text-[#666666]">
-        (*) Dato proyectado o preliminar para 2026.
-      </p>
+      <!-- Contenedor limpio del gráfico -->
+      <div class="relative">
+        <div id="chart-tooltip" class="pointer-events-none hidden absolute z-20 bg-[#111111] text-white text-[11px] rounded-sm px-2.5 py-1.5 shadow-sm"></div>
+        <div id="main-svg-container" class="w-full overflow-hidden"></div>
+      </div>
     </section>
+
+    <!-- 6. Pie discreto -->
+    <footer class="mt-6 pt-4 border-t border-[#efefef]">
+      <p class="text-[11px] text-[#888888]">
+        Fuente: Ministerio del Trabajo / DANE · (*) Dato proyectado para 2026.
+      </p>
+    </footer>
 
   </main>
 
   <script>
     const MIN_WAGE_DATA = [
-      { year: 2017, value: 737717,  pct: 7.00,  net: null,   infPrev: 5.75,  realPrev: 1.18,  infCurr: 4.09,  realCurr: 2.80,  agreed: false, decree: "2209 de 2016", prelim: false },
-      { year: 2018, value: 781242,  pct: 5.90,  net: 43525,  infPrev: 4.09,  realPrev: 1.74,  infCurr: 3.18,  realCurr: 2.64,  agreed: true,  decree: "2269 de 2017", prelim: false },
-      { year: 2019, value: 828116,  pct: 6.00,  net: 46874,  infPrev: 3.18,  realPrev: 2.73,  infCurr: 3.80,  realCurr: 2.12,  agreed: true,  decree: "2451 de 2018", prelim: false },
-      { year: 2020, value: 877803,  pct: 6.00,  net: 49687,  infPrev: 3.80,  realPrev: 2.12,  infCurr: 1.61,  realCurr: 4.32,  agreed: false, decree: "2360 de 2019", prelim: false },
-      { year: 2021, value: 908526,  pct: 3.50,  net: 30723,  infPrev: 1.61,  realPrev: 1.86,  infCurr: 5.62,  realCurr: -2.01, agreed: false, decree: "1785 de 2020", prelim: false },
-      { year: 2022, value: 1000000, pct: 10.07, net: 91474,  infPrev: 5.62,  realPrev: 4.21,  infCurr: 13.12, realCurr: -2.70, agreed: true,  decree: "1724 de 2021", prelim: false },
-      { year: 2023, value: 1160000, pct: 16.00, net: 160000, infPrev: 13.12, realPrev: 2.55,  infCurr: 9.28,  realCurr: 6.15,  agreed: true,  decree: "2613 de 2022", prelim: false },
-      { year: 2024, value: 1300000, pct: 12.07, net: 140000, infPrev: 9.28,  realPrev: 2.55,  infCurr: 5.20,  realCurr: 6.53,  agreed: false, decree: "2292 de 2023", prelim: false },
-      { year: 2025, value: 1423500, pct: 9.50,  net: 123500, infPrev: 5.20,  realPrev: 4.09,  infCurr: 5.10,  realCurr: 4.19,  agreed: false, decree: "1572 de 2024", prelim: false },
-      { year: 2026, value: 1750905, pct: 23.00, net: 327405, infPrev: 5.10,  realPrev: 17.03, infCurr: 6.62,  realCurr: 15.36, agreed: false, decree: "1469 de 2025", prelim: true  }
+      { year: 2017, value: 737717,  pct: 7.00,  net: null,   infPrev: 5.75,  realPrev: 1.18,  infCurr: 4.09,  realCurr: 2.80,  agreed: "No", decree: "2209 de 2016", prelim: false },
+      { year: 2018, value: 781242,  pct: 5.90,  net: 43525,  infPrev: 4.09,  realPrev: 1.74,  infCurr: 3.18,  realCurr: 2.64,  agreed: "Sí", decree: "2269 de 2017", prelim: false },
+      { year: 2019, value: 828116,  pct: 6.00,  net: 46874,  infPrev: 3.18,  realPrev: 2.73,  infCurr: 3.80,  realCurr: 2.12,  agreed: "Sí", decree: "2451 de 2018", prelim: false },
+      { year: 2020, value: 877803,  pct: 6.00,  net: 49687,  infPrev: 3.80,  realPrev: 2.12,  infCurr: 1.61,  realCurr: 4.32,  agreed: "No", decree: "2360 de 2019", prelim: false },
+      { year: 2021, value: 908526,  pct: 3.50,  net: 30723,  infPrev: 1.61,  realPrev: 1.86,  infCurr: 5.62,  realCurr: -2.01, agreed: "No", decree: "1785 de 2020", prelim: false },
+      { year: 2022, value: 1000000, pct: 10.07, net: 91474,  infPrev: 5.62,  realPrev: 4.21,  infCurr: 13.12, realCurr: -2.70, agreed: "Sí", decree: "1724 de 2021", prelim: false },
+      { year: 2023, value: 1160000, pct: 16.00, net: 160000, infPrev: 13.12, realPrev: 2.55,  infCurr: 9.28,  realCurr: 6.15,  agreed: "Sí", decree: "2613 de 2022", prelim: false },
+      { year: 2024, value: 1300000, pct: 12.07, net: 140000, infPrev: 9.28,  realPrev: 2.55,  infCurr: 5.20,  realCurr: 6.53,  agreed: "No", decree: "2292 de 2023", prelim: false },
+      { year: 2025, value: 1423500, pct: 9.50,  net: 123500, infPrev: 5.20,  realPrev: 4.09,  infCurr: 5.10,  realCurr: 4.19,  agreed: "No", decree: "1572 de 2024", prelim: false },
+      { year: 2026, value: 1750905, pct: 23.00, net: 327405, infPrev: 5.10,  realPrev: 17.03, infCurr: 6.62,  realCurr: 15.36, agreed: "No", decree: "1469 de 2025", prelim: true  }
     ];
 
-    const AVG_PCT = MIN_WAGE_DATA.reduce((acc, d) => acc + d.pct, 0) / MIN_WAGE_DATA.length; // ~9.904%
+    const AVG_PCT = MIN_WAGE_DATA.reduce((acc, d) => acc + d.pct, 0) / MIN_WAGE_DATA.length; // 9.904%
     const MAX_PCT = 23.00;
     const AVG_VAL = MIN_WAGE_DATA.reduce((acc, d) => acc + d.value, 0) / MIN_WAGE_DATA.length;
-    const AVG_REAL = MIN_WAGE_DATA.reduce((acc, d) => acc + d.realCurr, 0) / MIN_WAGE_DATA.length; // ~3.94%
+    const AVG_REAL = MIN_WAGE_DATA.reduce((acc, d) => acc + d.realCurr, 0) / MIN_WAGE_DATA.length; // 3.944%
 
     let state = {
       selectedYear: 2026,
@@ -196,8 +219,9 @@
       return sign + num.toFixed(2).replace('.', ',') + ' %';
     }
 
-    function renderYearButtons() {
-      const container = document.getElementById('year-buttons');
+    // Pestañas minimalistas de año (2017 - 2026)
+    function renderYearTabs() {
+      const container = document.getElementById('year-tabs');
       container.innerHTML = '';
 
       MIN_WAGE_DATA.forEach(item => {
@@ -205,36 +229,48 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.textContent = item.year;
+        btn.setAttribute('aria-pressed', isSelected);
         btn.className = isSelected
-          ? 'py-2 px-1 text-xs sm:text-sm font-bold rounded-sm bg-[#d0021b] text-white transition-colors'
-          : 'py-2 px-1 text-xs sm:text-sm font-medium rounded-sm border border-[#e5e5e5] bg-white text-[#111111] hover:border-[#111111] transition-colors';
+          ? 'py-2.5 text-xs sm:text-sm font-bold text-[#d0021b] border-b-2 border-[#d0021b] -mb-[1px] transition-colors'
+          : 'py-2.5 text-xs sm:text-sm font-normal text-[#666666] hover:text-[#111111] border-b-2 border-transparent -mb-[1px] transition-colors';
         btn.addEventListener('click', () => selectYear(item.year));
         container.appendChild(btn);
       });
     }
 
-    function updateDetailCard() {
+    // Actualiza la vista despejada del año activo
+    function updateDetailView() {
       const item = MIN_WAGE_DATA.find(d => d.year === state.selectedYear);
       if (!item) return;
 
       document.getElementById('detail-year').textContent = item.year;
+      document.getElementById('detail-meta').innerHTML =
+        `Con acuerdo: <strong class="font-semibold text-[#111111]">${item.agreed}</strong> · Decreto ${item.decree}`;
+
       document.getElementById('detail-value').textContent = formatCOP(item.value);
       document.getElementById('detail-pct').textContent = formatPct(item.pct);
-      document.getElementById('detail-net').textContent = item.net === null ? 'Base' : '+' + formatCOP(item.net);
-      document.getElementById('detail-decree').textContent = 'Decreto ' + item.decree;
 
-      // Badge de Acuerdo
-      const agreementEl = document.getElementById('detail-agreement');
-      if (item.agreed) {
-        agreementEl.textContent = 'Con acuerdo: Sí';
-        agreementEl.className = 'inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-sm bg-[#eaf4ee] text-[#14532d] border border-[#b7dec5]';
+      if (item.net === null) {
+        document.getElementById('detail-net').textContent = 'Año base';
+        document.getElementById('detail-net-sub').textContent = 'inicio de la serie';
       } else {
-        agreementEl.textContent = 'Con acuerdo: No';
-        agreementEl.className = 'inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-sm bg-[#f3e8e9] text-[#d0021b] border border-[#e6c5c9]';
+        document.getElementById('detail-net').textContent = '+' + formatCOP(item.net);
+        document.getElementById('detail-net-sub').textContent = `respecto a ${item.year - 1}`;
       }
 
-      // Indicadores de inflación e incremento real
-      const starSuffix = item.prelim ? ' (*)' : '';
+      // Barra de contexto frente al máximo histórico (23,00 %)
+      const widthPct = Math.min(100, (item.pct / MAX_PCT) * 100);
+      document.getElementById('compare-bar-fill').style.width = `${widthPct}%`;
+
+      const diff = item.pct - AVG_PCT;
+      const diffFormatted = Math.abs(diff).toFixed(2).replace('.', ',');
+      const vsAvgEl = document.getElementById('detail-vs-avg');
+      vsAvgEl.textContent = diff >= 0
+        ? `+${diffFormatted} pts sobre el promedio`
+        : `-${diffFormatted} pts bajo el promedio`;
+
+      // Desglose de inflación e incremento real
+      const starSuffix = item.prelim ? ' *' : '';
       document.getElementById('detail-inf-prev').textContent = formatPct(item.infPrev);
       document.getElementById('detail-real-prev').textContent = formatPct(item.realPrev, true);
       document.getElementById('detail-inf-curr').textContent = formatPct(item.infCurr) + starSuffix;
@@ -242,55 +278,38 @@
       const realCurrEl = document.getElementById('detail-real-curr');
       realCurrEl.textContent = formatPct(item.realCurr, true) + starSuffix;
       realCurrEl.className = item.realCurr < 0
-        ? 'font-editorial text-base sm:text-lg font-bold text-[#d0021b] mt-0.5 block'
-        : 'font-editorial text-base sm:text-lg font-bold text-[#111111] mt-0.5 block';
-
-      // Barra comparativa frente al máximo histórico (23,00 %) y promedio (9,90 %)
-      const widthPct = Math.min(100, (item.pct / MAX_PCT) * 100);
-      document.getElementById('compare-bar-fill').style.width = `${widthPct}%`;
-
-      const diff = item.pct - AVG_PCT;
-      const diffFormatted = Math.abs(diff).toFixed(2).replace('.', ',');
-      const vsAvgEl = document.getElementById('detail-vs-avg');
-
-      if (diff >= 0) {
-        vsAvgEl.textContent = `+${diffFormatted} pts sobre el promedio (9,90 %)`;
-        vsAvgEl.className = 'font-bold text-[#d0021b]';
-      } else {
-        vsAvgEl.textContent = `-${diffFormatted} pts bajo el promedio (9,90 %)`;
-        vsAvgEl.className = 'font-bold text-[#666666]';
-      }
+        ? 'font-editorial text-base font-bold text-[#d0021b]'
+        : 'font-editorial text-base font-bold text-[#111111]';
     }
 
     function selectYear(year) {
       state.selectedYear = year;
-      renderYearButtons();
-      updateDetailCard();
+      renderYearTabs();
+      updateDetailView();
       renderBarChart();
     }
 
-    // Tooltip minimalista
+    // Tooltip discreto
     const tooltipEl = document.getElementById('chart-tooltip');
 
     function showTooltip(event, item, containerEl) {
       const rect = containerEl.getBoundingClientRect();
       const clientX = event.touches ? event.touches[0].clientX : event.clientX;
       const clientY = event.touches ? event.touches[0].clientY : event.clientY;
-      const agreementText = item.agreed ? 'Sí' : 'No';
-      const star = item.prelim ? ' (*)' : '';
+      const star = item.prelim ? '*' : '';
 
       tooltipEl.innerHTML = `
-        <div class="font-bold">${item.year} · ${formatCOP(item.value)} · Acuerdo: ${agreementText}</div>
-        <div class="text-[#cccccc]">Nominal: <span class="text-white font-bold">${formatPct(item.pct)}</span> · Real vig.: <span class="text-white font-bold">${formatPct(item.realCurr, true)}${star}</span></div>
+        <div class="font-semibold">${item.year} · ${formatCOP(item.value)}</div>
+        <div class="text-[#cccccc] mt-0.5">Nominal: <span class="text-white font-semibold">${formatPct(item.pct)}</span> · Real vig.: <span class="text-white font-semibold">${formatPct(item.realCurr, true)}${star}</span></div>
       `;
       tooltipEl.classList.remove('hidden');
 
       let left = clientX - rect.left + 10;
-      let top = clientY - rect.top - 12;
+      let top = clientY - rect.top - 14;
 
-      if (left + 235 > rect.width) left = clientX - rect.left - 240;
-      if (left < 6) left = 6;
-      if (top < 6) top = 6;
+      if (left + 225 > rect.width) left = clientX - rect.left - 230;
+      if (left < 4) left = 4;
+      if (top < 4) top = 4;
 
       tooltipEl.style.left = `${left}px`;
       tooltipEl.style.top = `${top}px`;
@@ -300,17 +319,18 @@
       tooltipEl.classList.add('hidden');
     }
 
+    // Gráfico SVG minimalista con esquinas superiores ligeramente redondeadas (2px)
     function renderBarChart() {
       const container = document.getElementById('main-svg-container');
       const width = container.clientWidth || 700;
       const isMobile = width < 500;
-      const height = isMobile ? 260 : 300;
+      const height = isMobile ? 235 : 275;
 
       const margin = {
-        top: 30,
-        right: isMobile ? 12 : 20,
-        bottom: 30,
-        left: isMobile ? 42 : 56
+        top: 28,
+        right: isMobile ? 8 : 16,
+        bottom: 28,
+        left: isMobile ? 38 : 48
       };
 
       const innerWidth = width - margin.left - margin.right;
@@ -323,8 +343,8 @@
 
       if (mode === 'val') {
         minVal = 0;
-        maxVal = 1900000;
-        yTicks = [0, 400000, 800000, 1200000, 1600000];
+        maxVal = 1950000;
+        yTicks = [0, 500000, 1000000, 1500000];
       } else if (mode === 'real') {
         minVal = -5;
         maxVal = 18;
@@ -336,7 +356,7 @@
       const zeroY = yScale(0);
 
       const step = innerWidth / MIN_WAGE_DATA.length;
-      const barWidth = Math.min(isMobile ? 22 : 38, step * 0.64);
+      const barWidth = Math.min(isMobile ? 18 : 30, step * 0.56);
 
       const svgNS = "http://www.w3.org/2000/svg";
       const svg = document.createElementNS(svgNS, "svg");
@@ -347,7 +367,7 @@
       g.setAttribute("transform", `translate(${margin.left}, ${margin.top})`);
       svg.appendChild(g);
 
-      // Líneas guía horizontales
+      // Líneas guía horizontales muy sutiles
       yTicks.forEach(tick => {
         const y = yScale(tick);
         const isZero = tick === 0;
@@ -356,16 +376,16 @@
         line.setAttribute("x2", innerWidth);
         line.setAttribute("y1", y);
         line.setAttribute("y2", y);
-        line.setAttribute("stroke", isZero ? "#111111" : "#eeeeee");
-        line.setAttribute("stroke-width", isZero ? "1.2" : "1");
+        line.setAttribute("stroke", isZero ? "#cccccc" : "#f2f2f2");
+        line.setAttribute("stroke-width", "1");
         g.appendChild(line);
 
         const label = document.createElementNS(svgNS, "text");
         label.setAttribute("x", -8);
         label.setAttribute("y", y + 3.5);
         label.setAttribute("text-anchor", "end");
-        label.setAttribute("fill", "#666666");
-        label.setAttribute("font-size", isMobile ? "9.5" : "11");
+        label.setAttribute("fill", "#999999");
+        label.setAttribute("font-size", isMobile ? "9.5" : "10.5");
         if (mode === 'val') {
           label.textContent = tick === 0 ? '$0' : `$${(tick / 1000000).toFixed(1).replace('.', ',')}M`;
         } else {
@@ -374,43 +394,44 @@
         g.appendChild(label);
       });
 
-      // Barras
+      // Barras delgadas con esquinas superiores ligeramente redondeadas (2px)
       MIN_WAGE_DATA.forEach((d, idx) => {
         const val = mode === 'pct' ? d.pct : (mode === 'val' ? d.value : d.realCurr);
         const isNegative = val < 0;
         const x = idx * step + (step - barWidth) / 2;
         const y = isNegative ? zeroY : yScale(val);
-        const barH = Math.abs(yScale(val) - zeroY);
+        const barH = Math.max(Math.abs(yScale(val) - zeroY), 2);
         const isSelected = d.year === state.selectedYear;
 
-        const rect = document.createElementNS(svgNS, "rect");
-        rect.setAttribute("x", x);
-        rect.setAttribute("y", y);
-        rect.setAttribute("width", barWidth);
-        rect.setAttribute("height", Math.max(barH, 1.5));
-        rect.setAttribute("fill", isSelected ? "#d0021b" : (isNegative ? "#64748b" : "#94a3b8"));
-        rect.setAttribute("rx", "1");
-        rect.setAttribute("class", "bar-rect");
+        const r = Math.min(2, barH / 2, barWidth / 2);
+        const pathData = isNegative
+          ? `M ${x},${y} h ${barWidth} v ${barH - r} q 0,${r} -${r},${r} h -${barWidth - 2 * r} q -${r},0 -${r},-${r} Z`
+          : `M ${x},${y + barH} v -${barH - r} q 0,-${r} ${r},-${r} h ${barWidth - 2 * r} q ${r},0 ${r},${r} v ${barH - r} Z`;
 
-        rect.addEventListener("mouseenter", (e) => showTooltip(e, d, container.parentElement));
-        rect.addEventListener("mousemove", (e) => showTooltip(e, d, container.parentElement));
-        rect.addEventListener("mouseleave", hideTooltip);
-        rect.addEventListener("click", () => selectYear(d.year));
-        rect.addEventListener("touchstart", (e) => {
+        const bar = document.createElementNS(svgNS, "path");
+        bar.setAttribute("d", pathData);
+        bar.setAttribute("fill", isSelected ? "#d0021b" : (isNegative ? "#9ca3af" : "#d1d5db"));
+        bar.setAttribute("class", "bar-rect");
+
+        bar.addEventListener("mouseenter", (e) => showTooltip(e, d, container.parentElement));
+        bar.addEventListener("mousemove", (e) => showTooltip(e, d, container.parentElement));
+        bar.addEventListener("mouseleave", hideTooltip);
+        bar.addEventListener("click", () => selectYear(d.year));
+        bar.addEventListener("touchstart", (e) => {
           showTooltip(e, d, container.parentElement);
           selectYear(d.year);
         }, { passive: true });
 
-        g.appendChild(rect);
+        g.appendChild(bar);
 
-        // Etiqueta de valor
+        // Etiqueta limpia sobre/bajo cada barra
         if (isSelected || !isMobile) {
           const valLabel = document.createElementNS(svgNS, "text");
           valLabel.setAttribute("x", x + barWidth / 2);
           valLabel.setAttribute("y", isNegative ? y + barH + 12 : y - 6);
           valLabel.setAttribute("text-anchor", "middle");
           valLabel.setAttribute("fill", isSelected ? "#d0021b" : "#666666");
-          valLabel.setAttribute("font-size", isSelected ? (isMobile ? "10.5" : "11.5") : "10");
+          valLabel.setAttribute("font-size", isSelected ? (isMobile ? "10" : "11") : "9.5");
           valLabel.setAttribute("font-weight", isSelected ? "bold" : "normal");
 
           if (mode === 'val') {
@@ -422,13 +443,13 @@
           g.appendChild(valLabel);
         }
 
-        // Año en Eje X (en la base inferior del gráfico)
+        // Año en eje horizontal
         const yearLabel = document.createElementNS(svgNS, "text");
         yearLabel.setAttribute("x", x + barWidth / 2);
         yearLabel.setAttribute("y", innerHeight + 18);
         yearLabel.setAttribute("text-anchor", "middle");
-        yearLabel.setAttribute("fill", isSelected ? "#d0021b" : "#111111");
-        yearLabel.setAttribute("font-size", isMobile ? "10" : "11.5");
+        yearLabel.setAttribute("fill", isSelected ? "#d0021b" : "#666666");
+        yearLabel.setAttribute("font-size", isMobile ? "10" : "11");
         yearLabel.setAttribute("font-weight", isSelected ? "bold" : "normal");
         yearLabel.style.cursor = "pointer";
         yearLabel.textContent = d.year;
@@ -436,35 +457,31 @@
         g.appendChild(yearLabel);
       });
 
-      // Línea punteada de promedio del periodo
-      const avgValue = mode === 'pct' ? AVG_PCT : (mode === 'val' ? AVG_VAL : AVG_REAL);
-      const avgY = yScale(avgValue);
+      // Línea punteada de promedio (en vistas porcentuales)
+      if (mode === 'pct' || mode === 'real') {
+        const avgValue = mode === 'pct' ? AVG_PCT : AVG_REAL;
+        const avgY = yScale(avgValue);
 
-      const avgLine = document.createElementNS(svgNS, "line");
-      avgLine.setAttribute("x1", 0);
-      avgLine.setAttribute("x2", innerWidth);
-      avgLine.setAttribute("y1", avgY);
-      avgLine.setAttribute("y2", avgY);
-      avgLine.setAttribute("stroke", "#111111");
-      avgLine.setAttribute("stroke-width", "1.2");
-      avgLine.setAttribute("stroke-dasharray", "4 4");
-      g.appendChild(avgLine);
+        const avgLine = document.createElementNS(svgNS, "line");
+        avgLine.setAttribute("x1", 0);
+        avgLine.setAttribute("x2", innerWidth);
+        avgLine.setAttribute("y1", avgY);
+        avgLine.setAttribute("y2", avgY);
+        avgLine.setAttribute("stroke", "#666666");
+        avgLine.setAttribute("stroke-width", "1");
+        avgLine.setAttribute("stroke-dasharray", "3 3");
+        g.appendChild(avgLine);
 
-      const avgTag = document.createElementNS(svgNS, "text");
-      avgTag.setAttribute("x", 4);
-      avgTag.setAttribute("y", avgY - 5);
-      avgTag.setAttribute("fill", "#111111");
-      avgTag.setAttribute("font-size", isMobile ? "9" : "10");
-      avgTag.setAttribute("font-weight", "bold");
-
-      if (mode === 'pct') {
-        avgTag.textContent = `Promedio: ${AVG_PCT.toFixed(2).replace('.', ',')} %`;
-      } else if (mode === 'val') {
-        avgTag.textContent = `Promedio: ${formatCOP(AVG_VAL)}`;
-      } else {
-        avgTag.textContent = `Promedio: +${AVG_REAL.toFixed(2).replace('.', ',')} %`;
+        const avgTag = document.createElementNS(svgNS, "text");
+        avgTag.setAttribute("x", 2);
+        avgTag.setAttribute("y", avgY - 5);
+        avgTag.setAttribute("fill", "#666666");
+        avgTag.setAttribute("font-size", isMobile ? "9" : "10");
+        avgTag.textContent = mode === 'pct'
+          ? `Promedio: ${AVG_PCT.toFixed(2).replace('.', ',')} %`
+          : `Promedio: +${AVG_REAL.toFixed(2).replace('.', ',')} %`;
+        g.appendChild(avgTag);
       }
-      g.appendChild(avgTag);
 
       container.innerHTML = '';
       container.appendChild(svg);
@@ -476,15 +493,9 @@
         val: document.getElementById('btn-mode-val'),
         real: document.getElementById('btn-mode-real')
       };
-      const labels = {
-        pct: 'Aumento nominal (%)',
-        val: 'Salario mínimo mensual ($)',
-        real: 'Incremento real frente a inflación de vigencia (%)'
-      };
-      const labelEl = document.getElementById('chart-label');
 
-      const activeClass = 'px-2.5 py-1 text-xs font-bold rounded-sm bg-[#111111] text-white transition-colors';
-      const inactiveClass = 'px-2.5 py-1 text-xs font-medium rounded-sm text-[#666666] hover:text-[#111111] transition-colors';
+      const activeClass = 'pb-1 text-xs sm:text-[13px] font-bold text-[#111111] border-b-2 border-[#d0021b] transition-colors';
+      const inactiveClass = 'pb-1 text-xs sm:text-[13px] font-normal text-[#666666] hover:text-[#111111] border-b-2 border-transparent transition-colors';
 
       Object.keys(buttons).forEach(modeKey => {
         buttons[modeKey].addEventListener('click', () => {
@@ -492,7 +503,6 @@
           Object.keys(buttons).forEach(k => {
             buttons[k].className = k === modeKey ? activeClass : inactiveClass;
           });
-          labelEl.textContent = labels[modeKey];
           renderBarChart();
         });
       });
@@ -500,8 +510,8 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       setupModeToggle();
-      renderYearButtons();
-      updateDetailCard();
+      renderYearTabs();
+      updateDetailView();
       renderBarChart();
     });
 
